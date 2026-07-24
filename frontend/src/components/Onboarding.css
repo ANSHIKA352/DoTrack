@@ -1,0 +1,74 @@
+.onboarding-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 43, 32, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.onboarding-modal {
+  background: var(--card);
+  border-radius: 8px;
+  padding: 32px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+}
+
+.onboarding-modal h2 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.onboarding-modal p {
+  color: var(--ink-soft);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.onboarding-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--paper-line);
+}
+
+.dot.active {
+  background: var(--accent);
+}
+
+.onboarding-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.skip-btn {
+  background: transparent;
+  color: var(--ink-soft);
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.next-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.next-btn:hover {
+  background: #265A50;
+}

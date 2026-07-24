@@ -1,0 +1,34 @@
+
+
+.heatmap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 14px;
+}
+
+.heatmap-cell {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  border: 1.5px solid var(--paper-line);
+}
+
+.level-0 {
+  background: #fff;
+}
+
+.level-1 {
+  background: #9FE1CB;
+  border-color: #9FE1CB;
+}
+
+.level-2 {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.level-future {
+  background: transparent;
+  border-style: dashed;
+}

@@ -1,0 +1,17 @@
+.quote-card {
+  background: var(--card);
+  border: 1px solid var(--paper-line);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.quote-text {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 16px;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
