@@ -309,12 +309,11 @@ app.post('/transcript', requireAuth, async (req, res) => {
     const text = items.map(i => i.text).join(' ');
 
     res.json({ transcript: text });
-  } catch (err) {
+ } catch (err) {
   console.error(err);
-  if (err.name === 'YoutubeTranscriptDisabledError' || err.message?.includes('disabled')) {
-    return res.status(422).json({ error: 'This video does not have captions enabled. Try a different video, or paste the transcript text manually.' });
-  }
-  res.status(502).json({ error: 'Could not fetch a transcript for that video. It may not have captions or the server may be temporarily rate-limited.' });
+  res.status(422).json({
+    error: 'Could not fetch this video\'s transcript automatically. This can happen when running on a cloud server — please paste the transcript text manually using the "Paste text" tab instead.'
+  });
 }
 });
 
