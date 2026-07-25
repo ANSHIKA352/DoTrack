@@ -310,9 +310,12 @@ app.post('/transcript', requireAuth, async (req, res) => {
 
     res.json({ transcript: text });
   } catch (err) {
-    console.error(err);
-    res.status(502).json({ error: 'Could not fetch a transcript for that video. It may not have captions.' });
+  console.error(err);
+  if (err.name === 'YoutubeTranscriptDisabledError' || err.message?.includes('disabled')) {
+    return res.status(422).json({ error: 'This video does not have captions enabled. Try a different video, or paste the transcript text manually.' });
   }
+  res.status(502).json({ error: 'Could not fetch a transcript for that video. It may not have captions or the server may be temporarily rate-limited.' });
+}
 });
 
 app.listen(3000, () => {
