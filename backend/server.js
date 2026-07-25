@@ -16,7 +16,7 @@ dotenv.config();
 
 const app = express();
 app.use(cors({ origin: ['http://localhost:5173', 'https://do-track-one.vercel.app'] }));
-
+console.log('Mongo URI being used:', process.env.MONGODB_URI?.replace(/:[^:@]+@/, ':****@'));
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('Connected to MongoDB'))
   .catch((err) => console.error('MongoDB connection error:', err));
