@@ -47,7 +47,6 @@ Respond ONLY with raw JSON, no markdown fences, no preamble, in exactly this sha
   );
 
   const data = await response.json();
-console.log('Gemini API response:', JSON.stringify(data, null, 2));
   const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
   if (!rawText) throw new Error('No response from Gemini');
 
